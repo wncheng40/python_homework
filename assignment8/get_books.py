@@ -1,17 +1,18 @@
-from IPython.core.display_functions import display
-from selenium import webdriver
-from selenium.webdriver.common.by import By
 import time
-import pandas as pd
 import json
-#-------Task 3: Write a Program to Extract this Data---------
+import pandas as pd
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service as ChromeService
+from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.common.by import By
 
-driver = webdriver.Chrome()
+# -------Task 3: Write a Program to Extract this Data---------
+driver = webdriver.Chrome(service=ChromeService(ChromeDriverManager().install()))
 driver.get("https://books.toscrape.com/")
 
 books = driver.find_elements(By.CSS_SELECTOR, "article.product_pod")
 
-print(f"找到 {len(books)} 本書")
+print(f"find: {len(books)} books ")
 results = []
 
 for book in books:
@@ -27,29 +28,17 @@ for book in books:
     })
 
 df = pd.DataFrame(results)
-#df.to_csv("get_books.csv", index=False, encoding="utf-8-sig")
 print(df)
 time.sleep(2)
 
-
-#----------Task 4: Write out the Data----------
-
-# --- Task 4: Write out the Data ---
+# ----------Task 4: Write out the Data----------
 df.to_csv("get_books.csv", index=False, encoding="utf-8-sig")
 
 with open("get_books.json", "w", encoding="utf-8") as f:
     json.dump(results, f, ensure_ascii=False, indent=4)
+print("\ndata saved to get_books.csv and get_books.json")
 
-# Save to CSV file )
-
-
-print("\ndata saved to get_books.csv")
-
-
-
-
-
+# ----------Task 5: Ethical Web Scraping----------
+# Answered in ethical_scraping.txt
 
 driver.quit()
-
-
