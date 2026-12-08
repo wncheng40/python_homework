@@ -1,0 +1,13 @@
+One of the most important things I learned in this assignment is 
+making sure the browser driver is up to date and working 
+properly—without a compatible driver, Selenium cannot run and scrape 
+at all. I also found that building an ethical web scraping mindset 
+is essential, especially understanding why many websites restrict c
+rawlers, such as to prevent server overload, control traffic, and 
+protect dynamic or restricted sections. Finally, the most tedious 
+part was inspecting the page structure to find and verify the exact
+HTML elements, attributes, and selectors needed for each piece of data.
+I addressed these challenges by using WebDriver Manager to handle driver
+ setup, checking robots.txt files before scraping, and inspecting 
+ elements step by step in browser developer tools while testing 
+ selectors incrementally.
