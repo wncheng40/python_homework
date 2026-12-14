@@ -1,0 +1,25 @@
+1. Which sections of the website are restricted for crawling?
+In Wikipedia's robots.txt, non-article, dynamic, administrative, 
+and community discussion sections are broadly restricted for general 
+crawlers (User-agent: *). Examples include backend/script and 
+API paths (/w/, /api/, /trap/), special pages (/wiki/Special: and 
+localized equivalents), search pages, user/module sandboxes (such as 
+/wiki/Module:Sandbox), and administrative, deletion, arbitration, or 
+noticeboard pages (such as deletion discussions and administrator or 
+arbitration boards), while general article pages and a few whitelisted
+ endpoints (such as /api/rest_v1/?doc) remain accessible.
+
+2. Are there specific rules for certain user agents?
+Yes. Beyond the general wildcard rule (User-agent: *), Wikipedia 
+defines rules for specific user agents. Several crawlers—such as 
+MJ12bot, Mediapartners-Google*, HTTrack, wget, and grub-client—are 
+explicitly disallowed from crawling (/), whereas SemrushBot is given 
+a specific crawl delay (Crawl-delay: 5) to limit request frequency.
+
+3. Reflection on robots.txt and ethical scraping:
+Websites use robots.txt to communicate crawling boundaries, manage 
+server traffic, and protect dynamic or sensitive pages from excessive
+automated requests that could degrade performance. 
+Checking and respecting robots.txt promotes ethical scraping by
+encouraging developers to pace requests, avoid overloading shared 
+infrastructure, and act responsibly toward website operators.
